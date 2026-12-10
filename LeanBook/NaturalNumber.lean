@@ -20,13 +20,13 @@ def MyNat.add(m n : MyNat) : MyNat :=
   | .zero => m
   | .succ n => MyNat.succ (MyNat.add m n)
 
-set_option pp.fieldNotation.generalized false
+set_option pp.fieldNotation.generalized true in
 
 #check MyNat.add .one .one = .two
 
 #reduce MyNat.add .one .one
 #reduce MyNat.two
 
-/-- 1 + 1 = 2のMyNatにおける照明 -/
+/-- 1 + 1 = 2のMyNatにおける証明 -/
 example : MyNat.add .one .one = .two := by
   rfl
