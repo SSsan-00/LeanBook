@@ -7,3 +7,26 @@ inductive MyNat where
 
 #check MyNat.zero
 #check MyNat.succ
+
+/-- 自前で定義した1 -/
+def MyNat.one := MyNat.succ .zero
+
+/-- 自前で定義した2 -/
+def MyNat.two := MyNat.succ .one
+
+/-- MyNat同士の足し算 -/
+def MyNat.add(m n : MyNat) : MyNat :=
+  match n with
+  | .zero => m
+  | .succ n => MyNat.succ (MyNat.add m n)
+
+set_option pp.fieldNotation.generalized false
+
+#check MyNat.add .one .one = .two
+
+#reduce MyNat.add .one .one
+#reduce MyNat.two
+
+/-- 1 + 1 = 2のMyNatにおける照明 -/
+example : MyNat.add .one .one = .two := by
+  rfl
